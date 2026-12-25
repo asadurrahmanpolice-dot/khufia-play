@@ -352,9 +352,21 @@
       background: radial-gradient(circle at top, #1f1618, #0d0d11);
       border: 1px solid rgba(239, 68, 68, 0.4);
       border-radius: 16px;
-      padding: 20px 16px;
+      padding: 18px 16px;
       text-align: center;
       margin-bottom: 14px;
+    }
+
+    .music-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
     }
 
     .round-indicator {
@@ -517,7 +529,7 @@
     <div class="trial-card">
       <div class="trial-info">
         <strong>১০ সেকেন্ডের ভয়েস ট্রায়াল</strong>
-        <span>শুনুন গেমটি কীভাবে সাসপেন্স তৈরি করে</span>
+        <span>সাসপেন্স মিউজিক ও ভয়েস টেস্ট করুন</span>
       </div>
       <button class="btn btn-gold" id="btnTrial">▶ ট্রায়াল শুনুন</button>
     </div>
@@ -579,10 +591,15 @@
 
     <section id="nightView" class="view">
       <div class="narrator-stage">
+        <div class="music-bar">
+          <span style="color:#d4d4d8;">🎵 সাসপেন্স ব্যাকগ্রাউন্ড মিউজিক</span>
+          <button class="btn btn-dark" id="btnToggleAmbient" style="padding:4px 10px; font-size:11px;">বন্ধ আছে (চালু করুন)</button>
+        </div>
+
         <div class="round-indicator" id="nightRoundLabel">রাত ১ — গভীর অন্ধকার</div>
         <div class="active-role-title" id="narratorTitle">প্রস্তুত হোন</div>
         <div class="script-box" id="narratorScript">
-          সবাই নিজের গোপন কার্ড দেখে টেবিলের ওপর উপুড় করে রাখুন। নিচের বাটনে চাপ দিলে রাতের ভয়েস নির্দেশনা শুরু হবে।
+          সবাই নিজের গোপন কার্ড দেখে টেবিলের ওপর উপুড় করে রাখুন। নিচের বাটনে চাপ দিলে স্লো সাসপেন্স মিউজিকসহ রাতের নির্দেশনা শুরু হবে।
         </div>
         <div class="step-progress" id="stepProgress">ধাপ ০ / ০</div>
 
@@ -645,44 +662,50 @@
   </div>
 
   <div class="status-bar">
-    <span>ভয়েস: <strong id="voiceStatus">চেক করা হচ্ছে...</strong></span>
-    <span>অফলাইন ক্যাশ: <strong style="color:var(--green);">সক্রিয়</strong></span>
+    <span>অডিও: <strong id="voiceStatus">চেক করা হচ্ছে...</strong></span>
+    <span>মিউজিক ইঞ্জিন: <strong id="musicStatus" style="color:var(--green);">প্রস্তুত</strong></span>
   </div>
 
   <script>
     const CARDS = [
-      { id: 1, name: "গডফাদার", en: "The Godfather", team: "mafia", nightOrder: 2, power: "মাফিয়া দলের প্রধান। রাতে শিকার চূড়ান্ত করে। গোয়েন্দা চেক করলেও তাকে 'নির্দোষ' দেখায়!", nightPrompt: "মাফিয়া সিন্ডিকেট—গডফাদার এবং তার দল নিঃশব্দে চোখ খুলুন। একে অপরকে চিনে নিন এবং আঙুল তুলে আজ রাতের শিকার নির্বাচন করুন।" },
-      { id: 2, name: "শার্প কিলার", en: "The Hitman", team: "mafia", nightOrder: 2, power: "সিন্ডিকেটের মূল খুনি। গডফাদার আউট হলে রাতের অপারেশন পরিচালনার দায়িত্ব এ নেয়।", nightPrompt: null },
-      { id: 3, name: "সাইবার ফিক্সার", en: "The Hacker", team: "mafia", nightOrder: 3, power: "প্রতি রাতে ১ জনকে টার্গেট করবে; ওই রাতের জন্য তার বিশেষ পাওয়ার অকার্যকর (Mute) হয়ে যাবে।", nightPrompt: "সাইবার ফিক্সার চোখ খুলুন। আজ রাতে কার বিশেষ ক্ষমতা বন্ধ রাখতে চান, ইশারায় দেখান।" },
-      { id: 4, name: "ব্ল্যাকমেইলার", en: "The Blackmailer", team: "mafia", nightOrder: 4, power: "রাতে ১ জনকে হুমকি দেবে। পরদিন সকালে ওই প্লেয়ার একটি শব্দও বলতে পারবে না।", nightPrompt: "ব্ল্যাকমেইলার চোখ খুলুন। আগামীকাল সকালে কার মুখ বন্ধ রাখতে চান, আঙুল তুলে দেখান।" },
-      { id: 5, name: "স্লিপার এজেন্ট", en: "The Mole", team: "mafia", nightOrder: null, power: "শুরুতে মাফিয়া তাকে চেনে না। রাতে মাফিয়া তাকে আক্রমণ করলে সে মারা না গিয়ে মাফিয়া দলে যোগ দেয়!", nightPrompt: null },
-      { id: 6, name: "সিন্ডিকেট উকিল", en: "The Lawyer", team: "mafia", nightOrder: null, power: "দিনের ভোটে কোনো মাফিয়া আউট হতে নিলে উকিল পুরো খেলায় ১ বার কার্ড দেখিয়ে তাকে বাঁচাতে পারবে।", nightPrompt: null },
+      { id: 1, name: "গডফাদার", en: "The Godfather", team: "mafia", nightOrder: 2, audioKey: "mafia", power: "মাফিয়া দলের প্রধান। রাতে শিকার চূড়ান্ত করে। গোয়েন্দা চেক করলেও তাকে 'নির্দোষ' দেখায়!", nightPrompt: "মাফিয়া সিন্ডিকেট—গডফাদার এবং তার দল নিঃশব্দে চোখ খুলুন। একে অপরকে চিনে নিন এবং আঙুল তুলে আজ রাতের শিকার নির্বাচন করুন।" },
+      { id: 2, name: "শার্প কিলার", en: "The Hitman", team: "mafia", nightOrder: 2, audioKey: "mafia", power: "সিন্ডিকেটের মূল খুনি। গডফাদার আউট হলে রাতের অপারেশন পরিচালনার দায়িত্ব এ নেয়।", nightPrompt: null },
+      { id: 3, name: "সাইবার ফিক্সার", en: "The Hacker", team: "mafia", nightOrder: 3, audioKey: "hacker", power: "প্রতি রাতে ১ জনকে টার্গেট করবে; ওই রাতের জন্য তার বিশেষ পাওয়ার অকার্যকর (Mute) হয়ে যাবে।", nightPrompt: "সাইবার ফিক্সার চোখ খুলুন। আজ রাতে কার বিশেষ ক্ষমতা বন্ধ রাখতে চান, ইশারায় দেখান।" },
+      { id: 4, name: "ব্ল্যাকমেইলার", en: "The Blackmailer", team: "mafia", nightOrder: 4, audioKey: "blackmailer", power: "রাতে ১ জনকে হুমকি দেবে। পরদিন সকালে ওই প্লেয়ার একটি শব্দও বলতে পারবে না।", nightPrompt: "ব্ল্যাকমেইলার চোখ খুলুন। আগামীকাল সকালে কার মুখ বন্ধ রাখতে চান, আঙুল তুলে দেখান।" },
+      { id: 5, name: "স্লিপার এজেন্ট", en: "The Mole", team: "mafia", nightOrder: null, audioKey: null, power: "শুরুতে মাফিয়া তাকে চেনে না। রাতে মাফিয়া তাকে আক্রমণ করলে সে মারা না গিয়ে মাফিয়া দলে যোগ দেয়!", nightPrompt: null },
+      { id: 6, name: "সিন্ডিকেট উকিল", en: "The Lawyer", team: "mafia", nightOrder: null, audioKey: null, power: "দিনের ভোটে কোনো মাফিয়া আউট হতে নিলে উকিল পুরো খেলায় ১ বার কার্ড দেখিয়ে তাকে বাঁচাতে পারবে।", nightPrompt: null },
 
-      { id: 7, name: "চিফ ডিটেকটিভ", en: "Chief Detective", team: "citizen", nightOrder: 5, power: "প্রতি রাতে ১ জনকে তদন্ত করবে। ন্যারেটর ইশারায় জানাবে সে মাফিয়া কি না (গডফাদার বাদে)।", nightPrompt: "চিফ ডিটেকটিভ চোখ খুলুন। আজ রাতে আপনি কাকে তদন্ত করতে চান, আঙুল তুলে দেখান।" },
-      { id: 8, name: "স্নাইপার এসআই", en: "Police Sniper", team: "citizen", nightOrder: 6, power: "পুরো খেলায় মাত্র ১টি বুলেট পাবে। রাতে সন্দেহভাজন কাউকে গুলি করতে পারবে; ভুল হলে নিজেই আউট!", nightPrompt: "স্নাইপার এসআই চোখ খুলুন। আপনি কি আজ রাতে আপনার একমাত্র বুলেটটি ব্যবহার করতে চান? চাইলে টার্গেট দেখান।" },
-      { id: 9, name: "ট্রমা সার্জন", en: "The Doctor", team: "citizen", nightOrder: 7, power: "প্রতি রাতে ১ জনকে মৃত্যুর হাত থেকে বাঁচাতে পারবে (পরপর দুই রাত একই ব্যক্তিকে নয়)।", nightPrompt: "ট্রমা সার্জন চোখ খুলুন। আজ রাতে আপনি কাকে মৃত্যুর হাত থেকে বাঁচাতে চান, ইশারায় দেখান।" },
-      { id: 10, name: "প্রতিশোধী সাক্ষী", en: "Vengeful Witness", team: "citizen", nightOrder: null, power: "মৃত্যুর পর পাওয়ার: আউট হওয়ার আগে যেকোনো ১ জনের পরের রাউন্ডের ভোট লক করে দিয়ে যাবে।", nightPrompt: null },
-      { id: 11, name: "ক্রাইম রিপোর্টার", en: "Journalist", team: "citizen", nightOrder: 8, power: "প্রতি রাতে ২ জনকে বেছে নেবে; ন্যারেটর জানাবে তারা একই দলের নাকি ভিন্ন দলের।", nightPrompt: "ক্রাইম রিপোর্টার চোখ খুলুন। যেকোনো দুজনকে দেখান, যাদের দলের সম্পর্ক আপনি জানতে চান।" },
-      { id: 12, name: "বডিগার্ড", en: "The Bodyguard", team: "citizen", nightOrder: 9, power: "প্রতি রাতে ১ জনকে পাহারা দেবে। মাফিয়া তাকে আক্রমণ করলে বডিগার্ড নিজে শহীদ হয়ে তাকে বাঁচাবে।", nightPrompt: "বডিগার্ড চোখ খুলুন। আজ রাতে আপনি কাকে পাহারা দিতে চান, আঙুল তুলে দেখান।" },
-      { id: 13, name: "বডি ল্যাঙ্গুয়েজ এক্সপার্ট", en: "Profiler", team: "citizen", nightOrder: null, power: "পুরো খেলায় ১ বার দিনের বেলা যেকোনো ১ জনকে বাধ্য করতে পারবে শুধু তাকে গোপনে দলের কার্ড দেখাতে।", nightPrompt: null },
-      { id: 14, name: "ভাতঘুম মাস্টার", en: "Heavy Sleeper", team: "citizen", nightOrder: null, power: "গভীর ঘুমে থাকায় রাতে মাফিয়া তাকে প্রথমবার আক্রমণ করলে সে বেঁচে যায় (দ্বিতীয়বার আক্রমণে আউট)।", nightPrompt: null },
-      { id: 15, name: "চায়ের দোকানের মামা", en: "Informer", team: "citizen", nightOrder: 10, power: "পুরো খেলায় ১ বার ন্যারেটরের কাছে জানতে পারবে—জীবিত প্লেয়ারদের মধ্যে কয়জন মাফিয়া বাকি আছে।", nightPrompt: "চায়ের দোকানের মামা চোখ খুলুন। আপনি কি আজ জানতে চান শহরে আর কয়জন মাফিয়া জীবিত আছে?" },
-      { id: 16, name: "প্রাক্তন মেয়র", en: "Former Mayor", team: "citizen", nightOrder: null, power: "দিনের ভোটাভুটিতে নিজের কার্ড প্রকাশ করলে তার ভোট ২টি ভোট হিসেবে গণনা হবে।", nightPrompt: null },
-      { id: 17, name: "নির্বাক দর্শক", en: "Silent Witness", team: "citizen", nightOrder: null, power: "মৃত্যুর পর পাওয়ার: রাতে খুন হলে সকালে কোনো কথা না বলে আঙুল দিয়ে ১ জন সন্দেহভাজনকে দেখিয়ে যাবে।", nightPrompt: null },
-      { id: 18, name: "রাতের বাউন্ডুলে", en: "Night Wanderer", team: "citizen", nightOrder: null, power: "রাতে বাসায় থাকে না! মাফিয়া রাতে তাকে খুন করতে এলে সে বেঁচে যায়, তবে দিনের ভোটে আউট হতে পারে।", nightPrompt: null },
-      { id: 19, name: "পাড়ার মুরুব্বি", en: "The Mediator", team: "citizen", nightOrder: null, power: "পুরো খেলায় ১ বার দিনের ভোটে দুজনের সমান ভোট (Tie) হলে একক সিদ্ধান্তে ঠিক করবে কে আউট হবে।", nightPrompt: null },
-      { id: 20, name: "যমজ ভাইবোন — ১", en: "Twin Alpha", team: "citizen", nightOrder: 1, power: "যমজ-২-এর সাথে একে অপরকে চেনে। একজন আউট হলে পরদিন অন্যজন প্রতিশোধ নিতে ২টি ভোট পাবে।", nightPrompt: "যমজ ভাইবোন—১ এবং ২ শুধুমাত্র প্রথম রাতে চোখ খুলুন এবং একে অপরকে চিনে নিন।" },
-      { id: 21, name: "যমজ ভাইবোন — ২", en: "Twin Beta", team: "citizen", nightOrder: null, power: "যমজ-১-এর পার্টনার। দুজন শেষ পর্যন্ত বেঁচে থাকলে নাগরিক দল বোনাস সম্মাননা পাবে।", nightPrompt: null },
-      { id: 22, name: "সতর্ক নাগরিক — ১", en: "Vigilant Citizen", team: "citizen", nightOrder: null, power: "কোনো স্পেশাল পাওয়ার নেই। তীক্ষ্ণ যুক্তি ও অন্যদের চোখের ভাষা পড়ে মাফিয়া ধরাই আসল কাজ।", nightPrompt: null },
-      { id: 23, name: "সতর্ক নাগরিক — ২", en: "Vigilant Citizen", team: "citizen", nightOrder: null, power: "সাধারণ নাগরিক। আড্ডার তর্কযুদ্ধে মাফিয়াদের চাপে রাখাই কাজ।", nightPrompt: null },
-      { id: 24, name: "সতর্ক নাগরিক — ৩", en: "Vigilant Citizen", team: "citizen", nightOrder: null, power: "সাধারণ নাগরিক। যুক্তির লড়াইয়ে নাগরিক দলকে জয়ী করুন।", nightPrompt: null },
+      { id: 7, name: "চিফ ডিটেকটিভ", en: "Chief Detective", team: "citizen", nightOrder: 5, audioKey: "detective", power: "প্রতি রাতে ১ জনকে তদন্ত করবে। ন্যারেটর ইশারায় জানাবে সে মাফিয়া কি না (গডফাদার বাদে)।", nightPrompt: "চিফ ডিটেকটিভ চোখ খুলুন। আজ রাতে আপনি কাকে তদন্ত করতে চান, আঙুল তুলে দেখান।" },
+      { id: 8, name: "স্নাইপার এসআই", en: "Police Sniper", team: "citizen", nightOrder: 6, audioKey: "sniper", power: "পুরো খেলায় মাত্র ১টি বুলেট পাবে। রাতে সন্দেহভাজন কাউকে গুলি করতে পারবে; ভুল হলে নিজেই আউট!", nightPrompt: "স্নাইপার এসআই চোখ খুলুন। আপনি কি আজ রাতে আপনার একমাত্র বুলেটটি ব্যবহার করতে চান? চাইলে টার্গেট দেখান।" },
+      { id: 9, name: "ট্রমা সার্জন", en: "The Doctor", team: "citizen", nightOrder: 7, audioKey: "surgeon", power: "প্রতি রাতে ১ জনকে মৃত্যুর হাত থেকে বাঁচাতে পারবে (পরপর দুই রাত একই ব্যক্তিকে নয়)।", nightPrompt: "ট্রমা সার্জন চোখ খুলুন। আজ রাতে আপনি কাকে মৃত্যুর হাত থেকে বাঁচাতে চান, ইশারায় দেখান।" },
+      { id: 10, name: "প্রতিশোধী সাক্ষী", en: "Vengeful Witness", team: "citizen", nightOrder: null, audioKey: null, power: "মৃত্যুর পর পাওয়ার: আউট হওয়ার আগে যেকোনো ১ জনের পরের রাউন্ডের ভোট লক করে দিয়ে যাবে।", nightPrompt: null },
+      { id: 11, name: "ক্রাইম রিপোর্টার", en: "Journalist", team: "citizen", nightOrder: 8, audioKey: "reporter", power: "প্রতি রাতে ২ জনকে বেছে নেবে; ন্যারেটর জানাবে তারা একই দলের নাকি ভিন্ন দলের।", nightPrompt: "ক্রাইম রিপোর্টার চোখ খুলুন। যেকোনো দুজনকে দেখান, যাদের দলের সম্পর্ক আপনি জানতে চান।" },
+      { id: 12, name: "বডিগার্ড", en: "The Bodyguard", team: "citizen", nightOrder: 9, audioKey: "bodyguard", power: "প্রতি রাতে ১ জনকে পাহারা দেবে। মাফিয়া তাকে আক্রমণ করলে বডিগার্ড নিজে শহীদ হয়ে তাকে বাঁচাবে।", nightPrompt: "বডিগার্ড চোখ খুলুন। আজ রাতে আপনি কাকে পাহারা দিতে চান, আঙুল তুলে দেখান।" },
+      { id: 13, name: "বডি ল্যাঙ্গুয়েজ এক্সপার্ট", en: "Profiler", team: "citizen", nightOrder: null, audioKey: null, power: "পুরো খেলায় ১ বার দিনের বেলা যেকোনো ১ জনকে বাধ্য করতে পারবে শুধু তাকে গোপনে দলের কার্ড দেখাতে।", nightPrompt: null },
+      { id: 14, name: "ভাতঘুম মাস্টার", en: "Heavy Sleeper", team: "citizen", nightOrder: null, audioKey: null, power: "গভীর ঘুমে থাকায় রাতে মাফিয়া তাকে প্রথমবার আক্রমণ করলে সে বেঁচে যায় (দ্বিতীয়বার আক্রমণে আউট)।", nightPrompt: null },
+      { id: 15, name: "চায়ের দোকানের মামা", en: "Informer", team: "citizen", nightOrder: 10, audioKey: "informer", power: "পুরো খেলায় ১ বার ন্যারেটরের কাছে জানতে পারবে—জীবিত প্লেয়ারদের মধ্যে কয়জন মাফিয়া বাকি আছে।", nightPrompt: "চায়ের দোকানের মামা চোখ খুলুন। আপনি কি আজ জানতে চান শহরে আর কয়জন মাফিয়া জীবিত আছে?" },
+      { id: 16, name: "প্রাক্তন মেয়র", en: "Former Mayor", team: "citizen", nightOrder: null, audioKey: null, power: "দিনের ভোটাভুটিতে নিজের কার্ড প্রকাশ করলে তার ভোট ২টি ভোট হিসেবে গণনা হবে।", nightPrompt: null },
+      { id: 17, name: "নির্বাক দর্শক", en: "Silent Witness", team: "citizen", nightOrder: null, audioKey: null, power: "মৃত্যুর পর পাওয়ার: রাতে খুন হলে সকালে কোনো কথা না বলে আঙুল দিয়ে ১ জন সন্দেহভাজনকে দেখিয়ে যাবে।", nightPrompt: null },
+      { id: 18, name: "রাতের বাউন্ডুলে", en: "Night Wanderer", team: "citizen", nightOrder: null, audioKey: null, power: "রাতে বাসায় থাকে না! মাফিয়া রাতে তাকে খুন করতে এলে সে বেঁচে যায়, তবে দিনের ভোটে আউট হতে পারে।", nightPrompt: null },
+      { id: 19, name: "পাড়ার মুরুব্বি", en: "The Mediator", team: "citizen", nightOrder: null, audioKey: null, power: "পুরো খেলায় ১ বার দিনের ভোটে দুজনের সমান ভোট (Tie) হলে একক সিদ্ধান্তে ঠিক করবে কে আউট হবে।", nightPrompt: null },
+      { id: 20, name: "যমজ ভাইবোন — ১", en: "Twin Alpha", team: "citizen", nightOrder: 1, audioKey: "twins", power: "যমজ-২-এর সাথে একে অপরকে চেনে। একজন আউট হলে পরদিন অন্যজন প্রতিশোধ নিতে ২টি ভোট পাবে।", nightPrompt: "যমজ ভাইবোন—১ এবং ২ শুধুমাত্র প্রথম রাতে চোখ খুলুন এবং একে অপরকে চিনে নিন।" },
+      { id: 21, name: "যমজ ভাইবোন — ২", en: "Twin Beta", team: "citizen", nightOrder: null, audioKey: null, power: "যমজ-১-এর পার্টনার। দুজন শেষ পর্যন্ত বেঁচে থাকলে নাগরিক দল বোনাস সম্মাননা পাবে।", nightPrompt: null },
+      { id: 22, name: "সতর্ক নাগরিক — ১", en: "Vigilant Citizen", team: "citizen", nightOrder: null, audioKey: null, power: "কোনো স্পেশাল পাওয়ার নেই। তীক্ষ্ণ যুক্তি ও অন্যদের চোখের ভাষা পড়ে মাফিয়া ধরাই আসল কাজ।", nightPrompt: null },
+      { id: 23, name: "সতর্ক নাগরিক — ২", en: "Vigilant Citizen", team: "citizen", nightOrder: null, audioKey: null, power: "সাধারণ নাগরিক। আড্ডার তর্কযুদ্ধে মাফিয়াদের চাপে রাখাই কাজ।", nightPrompt: null },
+      { id: 24, name: "সতর্ক নাগরিক — ৩", en: "Vigilant Citizen", team: "citizen", nightOrder: null, audioKey: null, power: "সাধারণ নাগরিক। যুক্তির লড়াইয়ে নাগরিক দলকে জয়ী করুন।", nightPrompt: null },
 
-      { id: 25, name: "পাগলা জোকার", en: "The Jester", team: "neutral", nightOrder: null, power: "তার একমাত্র লক্ষ্য—দিনের বেলা সবার ভোটে নিজেকে আউট করানো! ভোটে আউট হলেই সে একাই জয়ী!", nightPrompt: null },
-      { id: 26, name: "ভাড়াটে গুন্ডা", en: "Mercenary", team: "neutral", nightOrder: 11, power: "শুরুতে ন্যারেটর গোপনে ১ জনকে তার 'টার্গেট' দেখিয়ে দেবে। যেকোনোভাবে ওই টার্গেট আউট হলেই সে জয়ী।", nightPrompt: "ভাড়াটে গুন্ডা চোখ খুলুন। প্রথম রাতে ন্যারেটর আপনাকে আপনার গোপন টার্গেট দেখিয়ে দিচ্ছেন।" },
-      { id: 27, name: "বহুরূপী", en: "The Chameleon", team: "neutral", nightOrder: null, power: "খেলায় যে প্লেয়ারটি সবার আগে আউট হবে, বহুরূপী ঠিক তার চরিত্র ও ক্ষমতা ধারণ করে খেলায় ঢুকে পড়বে।", nightPrompt: null }
+      { id: 25, name: "পাগলা জোকার", en: "The Jester", team: "neutral", nightOrder: null, audioKey: null, power: "তার একমাত্র লক্ষ্য—দিনের বেলা সবার ভোটে নিজেকে আউট করানো! ভোটে আউট হলেই সে একাই জয়ী!", nightPrompt: null },
+      { id: 26, name: "ভাড়াটে গুন্ডা", en: "Mercenary", team: "neutral", nightOrder: 11, audioKey: "mercenary", power: "শুরুতে ন্যারেটর গোপনে ১ জনকে তার 'টার্গেট' দেখিয়ে দেবে। যেকোনোভাবে ওই টার্গেট আউট হলেই সে জয়ী।", nightPrompt: "ভাড়াটে গুন্ডা চোখ খুলুন। প্রথম রাতে ন্যারেটর আপনাকে আপনার গোপন টার্গেট দেখিয়ে দিচ্ছেন।" },
+      { id: 27, name: "বহুরূপী", en: "The Chameleon", team: "neutral", nightOrder: null, audioKey: null, power: "খেলায় যে প্লেয়ারটি সবার আগে আউট হবে, বহুরূপী ঠিক তার চরিত্র ও ক্ষমতা ধারণ করে খেলায় ঢুকে পড়বে।", nightPrompt: null }
     ];
 
+    // ==========================================
+    // ১. আইফোন স্পিকার অপ্টিমাইজড স্লো সাসপেন্স মিউজিক ইঞ্জিন
+    // ==========================================
     let audioCtx = null;
+    let ambientTimer = null;
+    let isAmbientPlaying = false;
+    let chordStep = 0;
 
     function initAudio() {
       if (!audioCtx) {
@@ -691,6 +714,93 @@
       }
       if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume();
+      }
+    }
+
+    // Audible frequencies (220Hz - 440Hz) so iPhone speakers reproduce rich dark thriller ambience
+    function playDarkPadChord() {
+      initAudio();
+      if (!audioCtx || !isAmbientPlaying) return;
+
+      // Dark thriller progression: Am -> Fm -> Dm -> E7
+      const chords = [
+        [220.00, 261.63, 329.63], // A3, C4, E4
+        [174.61, 207.65, 261.63], // F3, Ab3, C4
+        [146.83, 174.61, 220.00], // D3, F3, A3
+        [164.81, 207.65, 246.94]  // E3, G#3, B3
+      ];
+
+      const notes = chords[chordStep % chords.length];
+      chordStep++;
+      const now = audioCtx.currentTime;
+
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = idx === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.8);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 3.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 3.5);
+      });
+
+      // Subtle thriller heartbeat pulse ("Lub-Dub")
+      playHeartbeatPulse(now + 0.2);
+      playHeartbeatPulse(now + 0.55);
+    }
+
+    function playHeartbeatPulse(startTime) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(165, startTime);
+      osc.frequency.exponentialRampToValueAtTime(95, startTime + 0.18);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(0.18, startTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.22);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.25);
+    }
+
+    function startAmbientMusic() {
+      initAudio();
+      if (isAmbientPlaying) return;
+      isAmbientPlaying = true;
+      updateAmbientUI();
+      playDarkPadChord();
+      ambientTimer = setInterval(playDarkPadChord, 3200);
+    }
+
+    function stopAmbientMusic() {
+      isAmbientPlaying = false;
+      clearInterval(ambientTimer);
+      updateAmbientUI();
+    }
+
+    function updateAmbientUI() {
+      const btn = document.getElementById('btnToggleAmbient');
+      const status = document.getElementById('musicStatus');
+      if (isAmbientPlaying) {
+        btn.textContent = '🔊 চালু আছে (বন্ধ করুন)';
+        btn.style.borderColor = '#d4af37';
+        btn.style.color = '#d4af37';
+        status.textContent = 'সাসপেন্স মিউজিক চলছে';
+      } else {
+        btn.textContent = '🔇 বন্ধ আছে (চালু করুন)';
+        btn.style.borderColor = '#2c2c35';
+        btn.style.color = '#f4f4f5';
+        status.textContent = 'প্রস্তুত';
       }
     }
 
@@ -711,69 +821,102 @@
       osc.stop(now + duration + 0.05);
     }
 
-    function playNightSound() {
-      playTone(110, 'sine', 1.6, 0.3, 0);
-      playTone(82.41, 'triangle', 2.0, 0.25, 0.2);
-    }
-
     function playStepCue() {
-      playTone(330, 'sine', 0.35, 0.15, 0);
-      playTone(261.63, 'sine', 0.5, 0.15, 0.15);
+      playTone(440, 'sine', 0.3, 0.16, 0);
+      playTone(329.63, 'sine', 0.45, 0.16, 0.15);
     }
 
     function playMorningSound() {
-      playTone(523.25, 'triangle', 0.6, 0.22, 0);
-      playTone(659.25, 'triangle', 0.6, 0.22, 0.18);
-      playTone(783.99, 'triangle', 1.1, 0.25, 0.36);
+      playTone(523.25, 'triangle', 0.6, 0.24, 0);
+      playTone(659.25, 'triangle', 0.6, 0.24, 0.18);
+      playTone(783.99, 'triangle', 1.1, 0.28, 0.36);
     }
 
     function playTickSound(urgent = false) {
-      playTone(urgent ? 880 : 520, 'sine', 0.09, urgent ? 0.22 : 0.08, 0);
+      playTone(urgent ? 880 : 520, 'sine', 0.09, urgent ? 0.25 : 0.1, 0);
     }
 
     function playGavelSound() {
-      playTone(146.83, 'sawtooth', 0.7, 0.3, 0);
-      playTone(110, 'sine', 1.0, 0.35, 0.05);
+      playTone(220, 'sawtooth', 0.65, 0.28, 0);
+      playTone(164.81, 'sine', 0.9, 0.32, 0.05);
     }
 
+    // ==========================================
+    // ২. হাইব্রিড ভয়েস ইঞ্জিন (Studio MP3 + Browser Fallback)
+    // ==========================================
     let selectedVoice = null;
+    let currentAudioPlayer = null;
 
     function loadVoices() {
       if (!('speechSynthesis' in window)) {
-        document.getElementById('voiceStatus').textContent = 'সাবটাইটেল + সাউন্ড মোড';
+        document.getElementById('voiceStatus').textContent = 'সাবটাইটেল + সাউন্ড';
         return;
       }
       const voices = window.speechSynthesis.getVoices();
       selectedVoice =
-        voices.find(v => v.lang === 'bn-BD') ||
-        voices.find(v => v.lang.startsWith('bn')) ||
-        voices.find(v => v.lang.startsWith('hi')) ||
+        voices.find(v => v.lang.toLowerCase() === 'bn-bd') ||
+        voices.find(v => v.lang.toLowerCase() === 'bn-in') ||
+        voices.find(v => v.lang.toLowerCase().startsWith('bn')) ||
+        voices.find(v => v.lang.toLowerCase().startsWith('hi')) ||
         null;
 
       const statusEl = document.getElementById('voiceStatus');
-      if (selectedVoice && selectedVoice.lang.startsWith('bn')) {
-        statusEl.textContent = 'বাংলা ভয়েস প্রস্তুত (' + selectedVoice.lang + ')';
-      } else if (voices.length > 0) {
-        statusEl.textContent = 'সাবটাইটেল + অডিও অ্যালার্ট';
+      if (selectedVoice) {
+        statusEl.textContent = 'হাইব্রিড ভয়েস রেডি';
+      } else {
+        statusEl.textContent = 'সাবটাইটেল + মিউজিক';
       }
     }
 
     if ('speechSynthesis' in window) {
       loadVoices();
       window.speechSynthesis.onvoiceschanged = loadVoices;
+      setTimeout(loadVoices, 400);
     }
 
-    function speakBangla(text) {
+    function fallbackTTS(text) {
       if (!('speechSynthesis' in window)) return;
+      loadVoices();
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      if (selectedVoice) utterance.voice = selectedVoice;
-      utterance.lang = 'bn-BD';
-      utterance.rate = 0.92;
-      utterance.pitch = 0.88;
-      window.speechSynthesis.speak(utterance);
+      setTimeout(() => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        if (selectedVoice) {
+          utterance.voice = selectedVoice;
+          utterance.lang = selectedVoice.lang;
+        } else {
+          utterance.lang = 'bn-IN';
+        }
+        utterance.rate = 0.88;
+        utterance.pitch = 0.82;
+        utterance.volume = 1.0;
+        window.speechSynthesis.speak(utterance);
+      }, 60);
     }
 
+    // Plays studio MP3 from /audio/<audioKey>.mp3 if available, otherwise uses browser TTS
+    function playNarration(text, audioKey = null) {
+      if (currentAudioPlayer) {
+        currentAudioPlayer.pause();
+        currentAudioPlayer = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      if (audioKey) {
+        const audio = new Audio(`audio/${audioKey}.mp3`);
+        currentAudioPlayer = audio;
+        audio.play().then(() => {
+          document.getElementById('voiceStatus').textContent = 'স্টুডিও HD ভয়েস';
+        }).catch(() => {
+          fallbackTTS(text);
+        });
+      } else {
+        fallbackTTS(text);
+      }
+    }
+
+    // ==========================================
+    // ৩. ডেক সেটআপ এবং কার্ড রেন্ডারিং
+    // ==========================================
     let playerCount = 8;
     let selectedCardIds = new Set();
     let nightRound = 1;
@@ -803,6 +946,7 @@
 
       let modeText = 'ক্লাসিক মোড (৭–১০ জন)';
       if (playerCount <= 6) modeText = 'কফি-টেবিল মিনি মোড (৩–৬ জন)';
+      else if (playerCount <= 10) modeText = 'ক্লাসিক মোড (৭–১০ জন)';
       else if (playerCount <= 16) modeText = 'পার্টি মোড (১১–১৬ জন)';
       else modeText = 'তাণ্ডব মোড (১৭–২৭ জন)';
       document.getElementById('modeLabel').textContent = modeText;
@@ -860,6 +1004,9 @@
       `).join('');
     }
 
+    // ==========================================
+    // ৪. রাতের ভয়েস ও সাসপেন্স সিকোয়েন্স
+    // ==========================================
     function buildNightQueue() {
       const activeCards = CARDS.filter(c => selectedCardIds.has(c.id) && c.nightOrder !== null)
         .sort((a, b) => a.nightOrder - b.nightOrder);
@@ -869,7 +1016,8 @@
         {
           title: "গভীর রাত নামছে...",
           script: `শহরে গভীর রাত নেমে এসেছে। রাত ${nightRound}। শহরের সবাই চোখ বন্ধ করুন এবং মাথা নিচু করুন। কেউ উঁকি দেবেন না।`,
-          sound: "night"
+          sound: "night",
+          audioKey: "night"
         }
       ];
 
@@ -882,14 +1030,16 @@
         steps.push({
           title: card.nightOrder === 2 ? "মাফিয়া সিন্ডিকেট" : card.name,
           script: `${card.nightPrompt} ... কাজ শেষ হলে নিঃশব্দে চোখ বন্ধ করুন।`,
-          sound: "step"
+          sound: "step",
+          audioKey: card.audioKey
         });
       });
 
       steps.push({
         title: "ভোর হয়েছে!",
         script: "রাত শেষ, শহরে ভোর হয়েছে! সবাই চোখ খুলুন। এখন গত রাতের ঘটনা ঘোষণা করা হবে এবং দিনের তর্কযুদ্ধ শুরু হবে।",
-        sound: "morning"
+        sound: "morning",
+        audioKey: "morning"
       });
 
       return steps;
@@ -897,11 +1047,12 @@
 
     function resetNightPhase() {
       clearTimeout(autoPlayTimer);
+      stopAmbientMusic();
       nightQueue = buildNightQueue();
       currentStepIndex = -1;
       document.getElementById('nightRoundLabel').textContent = `রাত ${nightRound} — ভয়েস নির্দেশনা`;
       document.getElementById('narratorTitle').textContent = "প্রস্তুত হোন";
-      document.getElementById('narratorScript').textContent = "নিচের 'রাত শুরু করুন' বাটনে চাপ দিলে সাসপেন্স মিউজিকসহ বাংলা ভয়েস নির্দেশনা শুরু হবে।";
+      document.getElementById('narratorScript').textContent = "নিচের 'রাত শুরু করুন' বাটনে চাপ দিলে স্লো সাসপেন্স মিউজিক ও ভয়েস নির্দেশনা শুরু হবে।";
       document.getElementById('stepProgress').textContent = `ধাপ ০ / ${nightQueue.length}`;
     }
 
@@ -916,11 +1067,17 @@
       document.getElementById('narratorScript').textContent = step.script;
       document.getElementById('stepProgress').textContent = `ধাপ ${index + 1} / ${nightQueue.length}`;
 
-      if (step.sound === 'night') playNightSound();
-      else if (step.sound === 'morning') playMorningSound();
-      else playStepCue();
+      if (step.sound === 'night') {
+        startAmbientMusic();
+      } else if (step.sound === 'morning') {
+        stopAmbientMusic();
+        playMorningSound();
+      } else {
+        if (!isAmbientPlaying) startAmbientMusic();
+        playStepCue();
+      }
 
-      speakBangla(step.script);
+      playNarration(step.script, step.audioKey);
 
       const delay = parseInt(document.getElementById('autoDelaySelect').value, 10);
       if (delay > 0 && index < nightQueue.length - 1) {
@@ -930,6 +1087,9 @@
       }
     }
 
+    // ==========================================
+    // ৫. দিনের আলোচনা টাইমার ও ভোট
+    // ==========================================
     let timerSeconds = 180;
     let timerInterval = null;
     let isTimerRunning = false;
@@ -963,7 +1123,7 @@
       }
       isTimerRunning = true;
       document.getElementById('btnTimerToggle').textContent = '⏸ বিরতি দিন';
-      speakBangla("দিনের তর্কযুদ্ধ শুরু হলো। আপনার হাতে সময় শুরু।");
+      playNarration("দিনের তর্কযুদ্ধ শুরু হলো। আপনার হাতে সময় শুরু।");
 
       timerInterval = setInterval(() => {
         if (timerSeconds > 0) {
@@ -975,12 +1135,15 @@
         } else {
           stopTimer();
           playGavelSound();
-          speakBangla("সময় শেষ! আর কোনো কথা নয়। ১, ২, ৩ বলার সাথে সাথে আঙুল তুলে ভোট দিন!");
+          playNarration("সময় শেষ! আর কোনো কথা নয়। ১, ২, ৩ বলার সাথে সাথে আঙুল তুলে ভোট দিন!");
           document.getElementById('timerHint').textContent = "সময় শেষ! এখনই আঙুল তুলে ভোট দিন!";
         }
       }, 1000);
     }
 
+    // ==========================================
+    // ৬. ইভেন্ট লিসেনার ও নেভিগেশন
+    // ==========================================
     function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === tabId));
@@ -991,9 +1154,19 @@
     });
 
     document.getElementById('btnTrial').addEventListener('click', () => {
-      initAudio();
-      playNightSound();
-      speakBangla("শহরে গভীর রাত নেমে এসেছে। সবাই চোখ বন্ধ করুন। শুধুমাত্র মাফিয়া সিন্ডিকেট নিঃশব্দে চোখ খুলুন এবং আজ রাতের শিকার বেছে নিন।");
+      startAmbientMusic();
+      playNarration(
+        "শহরে গভীর রাত নেমে এসেছে। সবাই চোখ বন্ধ করুন। শুধুমাত্র মাফিয়া সিন্ডিকেট নিঃশব্দে চোখ খুলুন এবং আজ রাতের শিকার বেছে নিন।",
+        "trial"
+      );
+      setTimeout(() => {
+        if (currentStepIndex === -1) stopAmbientMusic();
+      }, 10500);
+    });
+
+    document.getElementById('btnToggleAmbient').addEventListener('click', () => {
+      if (isAmbientPlaying) stopAmbientMusic();
+      else startAmbientMusic();
     });
 
     document.getElementById('btnMinus').addEventListener('click', () => {
@@ -1023,6 +1196,7 @@
       if (currentStepIndex < nightQueue.length - 1) {
         runNightStep(currentStepIndex + 1);
       } else {
+        stopAmbientMusic();
         switchTab('dayView');
       }
     });
@@ -1036,6 +1210,7 @@
 
     document.getElementById('btnGoDay').addEventListener('click', () => {
       clearTimeout(autoPlayTimer);
+      stopAmbientMusic();
       setTimerSeconds(playerCount <= 6 ? 120 : 180);
       switchTab('dayView');
     });
@@ -1050,7 +1225,7 @@
     document.getElementById('btnVoteNow').addEventListener('click', () => {
       stopTimer();
       playGavelSound();
-      speakBangla("তর্কযুদ্ধ শেষ! সবাই চুপ। ১, ২, ৩—এখনই আঙুল তুলে সন্দেহভাজনকে ভোট দিন!");
+      playNarration("তর্কযুদ্ধ শেষ! সবাই চুপ। ১, ২, ৩—এখনই আঙুল তুলে সন্দেহভাজনকে ভোট দিন!");
     });
 
     document.getElementById('btnNextNightFromDay').addEventListener('click', () => {
@@ -1061,7 +1236,7 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const swCode = `
-        const CACHE = 'khufia-narrator-v1';
+        const CACHE = 'khufia-narrator-v3';
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE).then(c => c.addAll([location.href])));
           self.skipWaiting();
