@@ -529,7 +529,7 @@
     <div class="trial-card">
       <div class="trial-info">
         <strong>১০ সেকেন্ডের ভয়েস ট্রায়াল</strong>
-        <span>সাসপেন্স মিউজিক ও ভয়েস টেস্ট করুন</span>
+        <span>সাসপেন্স মিউজিক ও স্টুডিও ভয়েস শুনুন</span>
       </div>
       <button class="btn btn-gold" id="btnTrial">▶ ট্রায়াল শুনুন</button>
     </div>
@@ -662,7 +662,7 @@
   </div>
 
   <div class="status-bar">
-    <span>অডিও: <strong id="voiceStatus">চেক করা হচ্ছে...</strong></span>
+    <span>অডিও: <strong id="voiceStatus">অডিও ফাইল খোঁজা হচ্ছে...</strong></span>
     <span>মিউজিক ইঞ্জিন: <strong id="musicStatus" style="color:var(--green);">প্রস্তুত</strong></span>
   </div>
 
@@ -700,7 +700,7 @@
     ];
 
     // ==========================================
-    // ১. আইফোন স্পিকার অপ্টিমাইজড স্লো সাসপেন্স মিউজিক ইঞ্জিন
+    // ১. স্লো সাসপেন্স মিউজিক ইঞ্জিন
     // ==========================================
     let audioCtx = null;
     let ambientTimer = null;
@@ -717,17 +717,15 @@
       }
     }
 
-    // Audible frequencies (220Hz - 440Hz) so iPhone speakers reproduce rich dark thriller ambience
     function playDarkPadChord() {
       initAudio();
       if (!audioCtx || !isAmbientPlaying) return;
 
-      // Dark thriller progression: Am -> Fm -> Dm -> E7
       const chords = [
-        [220.00, 261.63, 329.63], // A3, C4, E4
-        [174.61, 207.65, 261.63], // F3, Ab3, C4
-        [146.83, 174.61, 220.00], // D3, F3, A3
-        [164.81, 207.65, 246.94]  // E3, G#3, B3
+        [220.00, 261.63, 329.63],
+        [174.61, 207.65, 261.63],
+        [146.83, 174.61, 220.00],
+        [164.81, 207.65, 246.94]
       ];
 
       const notes = chords[chordStep % chords.length];
@@ -741,7 +739,7 @@
         osc.frequency.setValueAtTime(freq, now);
 
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.11, now + 0.8);
+        gain.gain.linearRampToValueAtTime(0.07, now + 0.8);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 3.4);
 
         osc.connect(gain);
@@ -750,7 +748,6 @@
         osc.stop(now + 3.5);
       });
 
-      // Subtle thriller heartbeat pulse ("Lub-Dub")
       playHeartbeatPulse(now + 0.2);
       playHeartbeatPulse(now + 0.55);
     }
@@ -764,7 +761,7 @@
       osc.frequency.exponentialRampToValueAtTime(95, startTime + 0.18);
 
       gain.gain.setValueAtTime(0.001, startTime);
-      gain.gain.linearRampToValueAtTime(0.18, startTime + 0.03);
+      gain.gain.linearRampToValueAtTime(0.11, startTime + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.22);
 
       osc.connect(gain);
@@ -804,7 +801,7 @@
       }
     }
 
-    function playTone(freq, type, duration, vol = 0.25, delay = 0) {
+    function playTone(freq, type, duration, vol = 0.22, delay = 0) {
       initAudio();
       if (!audioCtx) return;
       const now = audioCtx.currentTime + delay;
@@ -822,36 +819,61 @@
     }
 
     function playStepCue() {
-      playTone(440, 'sine', 0.3, 0.16, 0);
-      playTone(329.63, 'sine', 0.45, 0.16, 0.15);
+      playTone(440, 'sine', 0.3, 0.14, 0);
+      playTone(329.63, 'sine', 0.45, 0.14, 0.15);
     }
 
     function playMorningSound() {
-      playTone(523.25, 'triangle', 0.6, 0.24, 0);
-      playTone(659.25, 'triangle', 0.6, 0.24, 0.18);
-      playTone(783.99, 'triangle', 1.1, 0.28, 0.36);
+      playTone(523.25, 'triangle', 0.6, 0.22, 0);
+      playTone(659.25, 'triangle', 0.6, 0.22, 0.18);
+      playTone(783.99, 'triangle', 1.1, 0.25, 0.36);
     }
 
     function playTickSound(urgent = false) {
-      playTone(urgent ? 880 : 520, 'sine', 0.09, urgent ? 0.25 : 0.1, 0);
+      playTone(urgent ? 880 : 520, 'sine', 0.09, urgent ? 0.24 : 0.1, 0);
     }
 
     function playGavelSound() {
-      playTone(220, 'sawtooth', 0.65, 0.28, 0);
-      playTone(164.81, 'sine', 0.9, 0.32, 0.05);
+      playTone(220, 'sawtooth', 0.65, 0.25, 0);
+      playTone(164.81, 'sine', 0.9, 0.3, 0.05);
     }
 
     // ==========================================
-    // ২. হাইব্রিড ভয়েস ইঞ্জিন (Studio MP3 + Browser Fallback)
+    // ২. স্মার্ট অটো-ডিটেক্ট স্টুডিও ভয়েস ইঞ্জিন
     // ==========================================
     let selectedVoice = null;
-    let currentAudioPlayer = null;
+    const masterAudio = new Audio();
+    masterAudio.preload = 'auto';
+
+    let resolvedPrefix = 'audio/';
+    let resolvedExt = '.mp3';
+    let studioFilesAvailable = false;
+
+    // Auto-detects whether files are in /audio/ or root, and .mp3 or .mp3.mp3
+    async function detectStudioAudioPath() {
+      const candidates = [
+        { prefix: 'audio/', ext: '.mp3' },
+        { prefix: 'audio/', ext: '.mp3.mp3' },
+        { prefix: '', ext: '.mp3' },
+        { prefix: '', ext: '.mp3.mp3' }
+      ];
+      for (const c of candidates) {
+        try {
+          const res = await fetch(`${c.prefix}trial${c.ext}`, { method: 'HEAD', cache: 'no-store' });
+          if (res.ok) {
+            resolvedPrefix = c.prefix;
+            resolvedExt = c.ext;
+            studioFilesAvailable = true;
+            document.getElementById('voiceStatus').textContent = 'স্টুডিও HD ভয়েস প্রস্তুত';
+            return;
+          }
+        } catch (e) {}
+      }
+      document.getElementById('voiceStatus').textContent = 'ব্যাকআপ ভয়েস মোড';
+    }
 
     function loadVoices() {
-      if (!('speechSynthesis' in window)) {
-        document.getElementById('voiceStatus').textContent = 'সাবটাইটেল + সাউন্ড';
-        return;
-      }
+      if (!('speechSynthesis' in window)) return;
       const voices = window.speechSynthesis.getVoices();
       selectedVoice =
         voices.find(v => v.lang.toLowerCase() === 'bn-bd') ||
@@ -859,19 +881,11 @@
         voices.find(v => v.lang.toLowerCase().startsWith('bn')) ||
         voices.find(v => v.lang.toLowerCase().startsWith('hi')) ||
         null;
-
-      const statusEl = document.getElementById('voiceStatus');
-      if (selectedVoice) {
-        statusEl.textContent = 'হাইব্রিড ভয়েস রেডি';
-      } else {
-        statusEl.textContent = 'সাবটাইটেল + মিউজিক';
-      }
     }
 
     if ('speechSynthesis' in window) {
       loadVoices();
       window.speechSynthesis.onvoiceschanged = loadVoices;
-      setTimeout(loadVoices, 400);
     }
 
     function fallbackTTS(text) {
@@ -893,19 +907,17 @@
       }, 60);
     }
 
-    // Plays studio MP3 from /audio/<audioKey>.mp3 if available, otherwise uses browser TTS
     function playNarration(text, audioKey = null) {
-      if (currentAudioPlayer) {
-        currentAudioPlayer.pause();
-        currentAudioPlayer = null;
-      }
+      masterAudio.pause();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
       if (audioKey) {
-        const audio = new Audio(`audio/${audioKey}.mp3`);
-        currentAudioPlayer = audio;
-        audio.play().then(() => {
-          document.getElementById('voiceStatus').textContent = 'স্টুডিও HD ভয়েস';
+        const url = `${resolvedPrefix}${audioKey}${resolvedExt}`;
+        masterAudio.src = url;
+        masterAudio.currentTime = 0;
+        masterAudio.volume = 1.0;
+        masterAudio.play().then(() => {
+          document.getElementById('voiceStatus').textContent = 'স্টুডিও HD ভয়েস চলছে';
         }).catch(() => {
           fallbackTTS(text);
         });
@@ -1048,6 +1060,7 @@
     function resetNightPhase() {
       clearTimeout(autoPlayTimer);
       stopAmbientMusic();
+      masterAudio.pause();
       nightQueue = buildNightQueue();
       currentStepIndex = -1;
       document.getElementById('nightRoundLabel').textContent = `রাত ${nightRound} — ভয়েস নির্দেশনা`;
@@ -1161,7 +1174,7 @@
       );
       setTimeout(() => {
         if (currentStepIndex === -1) stopAmbientMusic();
-      }, 10500);
+      }, 11500);
     });
 
     document.getElementById('btnToggleAmbient').addEventListener('click', () => {
@@ -1234,12 +1247,18 @@
       switchTab('nightView');
     });
 
+    // Clear old v1-v3 caches and cache v4
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const swCode = `
-        const CACHE = 'khufia-narrator-v3';
+        const CACHE = 'khufia-narrator-v4';
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE).then(c => c.addAll([location.href])));
           self.skipWaiting();
+        });
+        self.addEventListener('activate', e => {
+          e.waitUntil(caches.keys().then(keys => Promise.all(
+            keys.filter(k => k !== CACHE).map(k => caches.delete(k))
+          )));
         });
         self.addEventListener('fetch', e => {
           e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
@@ -1249,6 +1268,7 @@
       navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
     }
 
+    detectStudioAudioPath();
     autoBuildDeck(8);
     renderDictionary();
     updateTimerUI();
