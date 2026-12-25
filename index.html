@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>খুফিয়া: ঢাকা আন্ডারওয়ার্ল্ড — ভয়েস ন্যারেটর</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #141418;
+      --surface-2: #1e1e24;
+      --border: #2c2c35;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --green: #10b981;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    .trust-banner {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(212, 175, 55, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #d1fae5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .trust-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    header {
+      text-align: center;
+      padding: 10px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      margin: 2px 0;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .trial-card {
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .trial-info strong {
+      display: block;
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    .trial-info span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c158, #b88c1e);
+      color: #09090b;
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 13px;
+      font-size: 16px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .player-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .count-btns {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .player-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      min-width: 32px;
+      text-align: center;
+    }
+
+    .mode-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .team-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      padding: 8px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .stat-mafia { background: var(--red-soft); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+    .stat-citizen { background: var(--blue-soft); border: 1px solid rgba(59,130,246,0.3); color: #93c5fd; }
+    .stat-neutral { background: var(--purple-soft); border: 1px solid rgba(168,85,247,0.3); color: #d8b4fe; }
+
+    .stat-box strong {
+      display: block;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .role-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .role-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .role-chip.selected.mafia {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+
+    .role-chip.selected.citizen {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .role-chip.selected.neutral {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+    }
+
+    .role-chip .r-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+    }
+
+    .role-chip .r-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .narrator-stage {
+      background: radial-gradient(circle at top, #1f1618, #0d0d11);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .round-indicator {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .active-role-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .script-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      color: #f4f4f5;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .step-progress {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .narrator-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    select {
+      background: var(--surface-2);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .timer-display {
+      font-size: 64px;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      padding: 18px 0;
+      letter-spacing: 2px;
+    }
+
+    .timer-display.danger {
+      color: var(--red);
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dict-item {
+      background: var(--surface-2);
+      border-left: 4px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .dict-item.mafia { border-left-color: var(--red); }
+    .dict-item.citizen { border-left-color: var(--blue); }
+    .dict-item.neutral { border-left-color: var(--purple); }
+
+    .dict-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .dict-header strong {
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .dict-header span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .dict-desc {
+      font-size: 13px;
+      color: #d4d4d8;
+    }
+
+    .status-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(20, 20, 24, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+    }
+
+    .status-bar span strong {
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="trust-banner">
+      <div class="trust-dot"></div>
+      <div><strong>নিরাপদ ব্রাউজার পোর্টাল:</strong> কোনো অ্যাপ ডাউনলোড বা লগইন লাগবে না। পেজটি একবার লোড হলে ইন্টারনেট বন্ধ (Airplane Mode) করেও চালাতে পারবেন।</div>
+    </div>
+
+    <header>
+      <div class="brand-tag">KHUFIA: DHAKA UNDERWORLD</div>
+      <h1>খুফিয়া ভয়েস ন্যারেটর</h1>
+      <div class="subtitle">২৭টি কার্ডের অফিশিয়াল বাংলা সূত্রধার ও কাউন্টডাউন টাইমার</div>
+    </header>
+
+    <div class="trial-card">
+      <div class="trial-info">
+        <strong>১০ সেকেন্ডের ভয়েস ট্রায়াল</strong>
+        <span>শুনুন গেমটি কীভাবে সাসপেন্স তৈরি করে</span>
+      </div>
+      <button class="btn btn-gold" id="btnTrial">▶ ট্রায়াল শুনুন</button>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="setupView">১. ডেক সেটআপ</button>
+      <button class="tab-btn" data-tab="nightView">২. রাতের ভয়েস</button>
+      <button class="tab-btn" data-tab="dayView">৩. দিন ও ভোট</button>
+      <button class="tab-btn" data-tab="cardsView">২৭ কার্ড গাইড</button>
+    </nav>
+
+    <section id="setupView" class="view active">
+      <div class="panel">
+        <div class="panel-title">
+          <span>মোট প্লেয়ার সংখ্যা</span>
+          <span class="mode-badge" id="modeLabel">ক্লাসিক মোড (৭–১০ জন)</span>
+        </div>
+
+        <div class="player-control">
+          <span style="font-size:14px; color:#d4d4d8;">আড্ডায় কতজন খেলছেন?</span>
+          <div class="count-btns">
+            <button class="circle-btn" id="btnMinus">−</button>
+            <span class="player-num" id="playerCountDisplay">8</span>
+            <button class="circle-btn" id="btnPlus">+</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+          <span style="font-size:12px; color:var(--muted);">অটো ব্যালেন্সড ডেক সাজানো হয়েছে</span>
+          <button class="btn btn-dark" style="padding:6px 10px; font-size:12px;" id="btnAutoSelect">রিসেট ডেক</button>
+        </div>
+
+        <div class="team-summary">
+          <div class="stat-box stat-mafia"><strong id="countMafia">2</strong>মাফিয়া দল</div>
+          <div class="stat-box stat-citizen"><strong id="countCitizen">5</strong>নাগরিক ও পুলিশ</div>
+          <div class="stat-box stat-neutral"><strong id="countNeutral">1</strong>ওয়াইল্ডকার্ড</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>এই রাউন্ডে যে কার্ডগুলো থাকছে</span>
+          <span style="font-size:12px; color:var(--gold);" id="selectedTotalText">৮টি কার্ড নির্বাচিত</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">কার্ডের ওপর ট্যাপ করে এই রাউন্ডের চরিত্র যোগ বা বাদ দিন। ভয়েস ন্যারেটর শুধু নির্বাচিত চরিত্রগুলোকেই ডাকবে।</p>
+
+        <div class="role-group-label" style="color:#fca5a5;">মাফিয়া সিন্ডিকেট (লাল বর্ডার)</div>
+        <div class="role-grid" id="gridMafia"></div>
+
+        <div class="role-group-label" style="color:#93c5fd;">নাগরিক ও আইনশৃঙ্খলা দল (নীল বর্ডার)</div>
+        <div class="role-grid" id="gridCitizen"></div>
+
+        <div class="role-group-label" style="color:#d8b4fe;">নিরপেক্ষ ওয়াইল্ডকার্ড (বেগুনি বর্ডার)</div>
+        <div class="role-grid" id="gridNeutral"></div>
+      </div>
+
+      <button class="btn btn-red btn-full" id="btnGoNight">🌙 রাতের পর্ব শুরু করুন</button>
+    </section>
+
+    <section id="nightView" class="view">
+      <div class="narrator-stage">
+        <div class="round-indicator" id="nightRoundLabel">রাত ১ — গভীর অন্ধকার</div>
+        <div class="active-role-title" id="narratorTitle">প্রস্তুত হোন</div>
+        <div class="script-box" id="narratorScript">
+          সবাই নিজের গোপন কার্ড দেখে টেবিলের ওপর উপুড় করে রাখুন। নিচের বাটনে চাপ দিলে রাতের ভয়েস নির্দেশনা শুরু হবে।
+        </div>
+        <div class="step-progress" id="stepProgress">ধাপ ০ / ০</div>
+
+        <button class="btn btn-red btn-full" id="btnNextStep" style="margin-bottom:10px;">▶ রাত শুরু করুন / পরবর্তী ধাপ</button>
+
+        <div class="narrator-controls">
+          <button class="btn btn-dark" id="btnRepeatStep">🔁 আবার বলুন</button>
+          <button class="btn btn-dark" id="btnResetNight">↺ নতুন রাত শুরু</button>
+        </div>
+
+        <div class="settings-row">
+          <label for="autoDelaySelect">অটো-প্লে বিরতি:</label>
+          <select id="autoDelaySelect">
+            <option value="0">ম্যানুয়াল (বাটন চেপে পরের ধাপ)</option>
+            <option value="6000">অটো: প্রতি ৬ সেকেন্ড পরপর</option>
+            <option value="9000" selected>অটো: প্রতি ৯ সেকেন্ড পরপর</option>
+            <option value="12000">অটো: প্রতি ১২ সেকেন্ড পরপর</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-gold btn-full" id="btnGoDay">☀️ ভোর হয়েছে — দিনের তর্ক ও টাইমার</button>
+    </section>
+
+    <section id="dayView" class="view">
+      <div class="panel" style="text-align:center;">
+        <div class="brand-tag">DAY PHASE — তর্কযুদ্ধ ও ব্লাফিং</div>
+        <div class="timer-display" id="timerDisplay">03:00</div>
+        <p id="timerHint" style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+          কে মিথ্যা বলছে আর কে আসল মাফিয়া—যুক্তি দিয়ে খুঁজে বের করুন!
+        </p>
+
+        <div class="preset-row">
+          <button class="btn btn-dark" onclick="setTimerSeconds(120)">২ মিনিট (মিনি)</button>
+          <button class="btn btn-dark" onclick="setTimerSeconds(180)">৩ মিনিট (ক্লাসিক)</button>
+          <button class="btn btn-dark" onclick="setTimerSeconds(300)">৫ মিনিট (পার্টি)</button>
+        </div>
+
+        <div class="narrator-controls" style="margin-bottom:10px;">
+          <button class="btn btn-gold" id="btnTimerToggle">▶ টাইমার চালু</button>
+          <button class="btn btn-dark" id="btnAdd30">+৩০ সেকেন্ড</button>
+        </div>
+
+        <button class="btn btn-red btn-full" id="btnVoteNow">⚖️ তর্ক শেষ — এখনই ভোটাভুটি শুরু করুন</button>
+      </div>
+
+      <button class="btn btn-dark btn-full" id="btnNextNightFromDay">🌙 ভোট শেষ — পরবর্তী রাতে যান</button>
+    </section>
+
+    <section id="cardsView" class="view">
+      <div class="panel">
+        <div class="panel-title">
+          <span>২৭টি চরিত্রের পূর্ণাঙ্গ ক্ষমতা</span>
+          <span style="font-size:12px; color:var(--gold);">অফলাইন রেফারেন্স</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">খেলার মাঝখানে কোনো কার্ডের ক্ষমতা বুঝতে সমস্যা হলে এখান থেকে এক পলকে দেখে নিন।</p>
+        <div id="dictionaryList"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="status-bar">
+    <span>ভয়েস: <strong id="voiceStatus">চেক করা হচ্ছে...</strong></span>
+    <span>অফলাইন ক্যাশ: <strong style="color:var(--green);">সক্রিয়</strong></span>
+  </div>
+
+  <script>
+    const CARDS = [
+      { id: 1, name: "গডফাদার", en: "The Godfather", team: "mafia", nightOrder: 2, power: "মাফিয়া দলের প্রধান। রাতে শিকার চূড়ান্ত করে। গোয়েন্দা চেক করলেও তাকে 'নির্দোষ' দেখায়!", nightPrompt: "মাফিয়া সিন্ডিকেট—গডফাদার এবং তার দল নিঃশব্দে চোখ খুলুন। একে অপরকে চিনে নিন এবং আঙুল তুলে আজ রাতের শিকার নির্বাচন করুন।" },
+      { id: 2, name: "শার্প কিলার", en: "The Hitman", team: "mafia", nightOrder: 2, power: "সিন্ডিকেটের মূল খুনি। গডফাদার আউট হলে রাতের অপারেশন পরিচালনার দায়িত্ব এ নেয়।", nightPrompt: null },
+      { id: 3, name: "সাইবার ফিক্সার", en: "The Hacker", team: "mafia", nightOrder: 3, power: "প্রতি রাতে ১ জনকে টার্গেট করবে; ওই রাতের জন্য তার বিশেষ পাওয়ার অকার্যকর (Mute) হয়ে যাবে।", nightPrompt: "সাইবার ফিক্সার চোখ খুলুন। আজ রাতে কার বিশেষ ক্ষমতা বন্ধ রাখতে চান, ইশারায় দেখান।" },
+      { id: 4, name: "ব্ল্যাকমেইলার", en: "The Blackmailer", team: "mafia", nightOrder: 4, power: "রাতে ১ জনকে হুমকি দেবে। পরদিন সকালে ওই প্লেয়ার একটি শব্দও বলতে পারবে না।", nightPrompt: "ব্ল্যাকমেইলার চোখ খুলুন। আগামীকাল সকালে কার মুখ বন্ধ রাখতে চান, আঙুল তুলে দেখান।" },
+      { id: 5, name: "স্লিপার এজেন্ট", en: "The Mole", team: "mafia", nightOrder: null, power: "শুরুতে মাফিয়া তাকে চেনে না। রাতে মাফিয়া তাকে আক্রমণ করলে সে মারা না গিয়ে মাফিয়া দলে যোগ দেয়!", nightPrompt: null },
+      { id: 6, name: "সিন্ডিকেট উকিল", en: "The Lawyer", team: "mafia", nightOrder: null, power: "দিনের ভোটে কোনো মাফিয়া আউট হতে নিলে উকিল পুরো খেলায় ১ বার কার্ড দেখিয়ে তাকে বাঁচাতে পারবে।", nightPrompt: null },
+
+      { id: 7, name: "চিফ ডিটেকটিভ", en: "Chief Detective", team: "citizen", nightOrder: 5, power: "প্রতি রাতে ১ জনকে তদন্ত করবে। ন্যারেটর ইশারায় জানাবে সে মাফিয়া কি না (গডফাদার বাদে)।", nightPrompt: "চিফ ডিটেকটিভ চোখ খুলুন। আজ রাতে আপনি কাকে তদন্ত করতে চান, আঙুল তুলে দেখান।" },
+      { id: 8, name: "স্নাইপার এসআই", en: "Police Sniper", team: "citizen", nightOrder: 6, power: "পুরো খেলায় মাত্র ১টি বুলেট পাবে। রাতে সন্দেহভাজন কাউকে গুলি করতে পারবে; ভুল হলে নিজেই আউট!", nightPrompt: "স্নাইপার এসআই চোখ খুলুন। আপনি কি আজ রাতে আপনার একমাত্র বুলেটটি ব্যবহার করতে চান? চাইলে টার্গেট দেখান।" },
+      { id: 9, name: "ট্রমা সার্জন", en: "The Doctor", team: "citizen", nightOrder: 7, power: "প্রতি রাতে ১ জনকে মৃত্যুর হাত থেকে বাঁচাতে পারবে (পরপর দুই রাত একই ব্যক্তিকে নয়)।", nightPrompt: "ট্রমা সার্জন চোখ খুলুন। আজ রাতে আপনি কাকে মৃত্যুর হাত থেকে বাঁচাতে চান, ইশারায় দেখান।" },
+      { id: 10, name: "প্রতিশোধী সাক্ষী", en: "Vengeful Witness", team: "citizen", nightOrder: null, power: "মৃত্যুর পর পাওয়ার: আউট হওয়ার আগে যেকোনো ১ জনের পরের রাউন্ডের ভোট লক করে দিয়ে যাবে।", nightPrompt: null },
+      { id: 11, name: "ক্রাইম রিপোর্টার", en: "Journalist", team: "citizen", nightOrder: 8, power: "প্রতি রাতে ২ জনকে বেছে নেবে; ন্যারেটর জানাবে তারা একই দলের নাকি ভিন্ন দলের।", nightPrompt: "ক্রাইম রিপোর্টার চোখ খুলুন। যেকোনো দুজনকে দেখান, যাদের দলের সম্পর্ক আপনি জানতে চান।" },
+      { id: 12, name: "বডিগার্ড", en: "The Bodyguard", team: "citizen", nightOrder: 9, power: "প্রতি রাতে ১ জনকে পাহারা দেবে। মাফিয়া তাকে আক্রমণ করলে বডিগার্ড নিজে শহীদ হয়ে তাকে বাঁচাবে।", nightPrompt: "বডিগার্ড চোখ খুলুন। আজ রাতে আপনি কাকে পাহারা দিতে চান, আঙুল তুলে দেখান।" },
+      { id: 13, name: "বডি ল্যাঙ্গুয়েজ এক্সপার্ট", en: "Profiler", team: "citizen", nightOrder: null, power: "পুরো খেলায় ১ বার দিনের বেলা যেকোনো ১ জনকে বাধ্য করতে পারবে শুধু তাকে গোপনে দলের কার্ড দেখাতে।", nightPrompt: null },
+      { id: 14, name: "ভাতঘুম মাস্টার", en: "Heavy Sleeper", team: "citizen", nightOrder: null, power: "গভীর ঘুমে থাকায় রাতে মাফিয়া তাকে প্রথমবার আক্রমণ করলে সে বেঁচে যায় (দ্বিতীয়বার আক্রমণে আউট)।", nightPrompt: null },
+      { id: 15, name: "চায়ের দোকানের মামা", en: "Informer", team: "citizen", nightOrder: 10, power: "পুরো খেলায় ১ বার ন্যারেটরের কাছে জানতে পারবে—জীবিত প্লেয়ারদের মধ্যে কয়জন মাফিয়া বাকি আছে।", nightPrompt: "চায়ের দোকানের মামা চোখ খুলুন। আপনি কি আজ জানতে চান শহরে আর কয়জন মাফিয়া জীবিত আছে?" },
+      { id: 16, name: "প্রাক্তন মেয়র", en: "Former Mayor", team: "citizen", nightOrder: null, power: "দিনের ভোটাভুটিতে নিজের কার্ড প্রকাশ করলে তার ভোট ২টি ভোট হিসেবে গণনা হবে।", nightPrompt: null },
+      { id: 17, name: "নির্বাক দর্শক", en: "Silent Witness", team: "citizen", nightOrder: null, power: "মৃত্যুর পর পাওয়ার: রাতে খুন হলে সকালে কোনো কথা না বলে আঙুল দিয়ে ১ জন সন্দেহভাজনকে দেখিয়ে যাবে।", nightPrompt: null },
+      { id: 18, name: "রাতের বাউন্ডুলে", en: "Night Wanderer", team: "citizen", nightOrder: null, power: "রাতে বাসায় থাকে না! মাফিয়া রাতে তাকে খুন করতে এলে সে বেঁচে যায়, তবে দিনের ভোটে আউট হতে পারে।", nightPrompt: null },
+      { id: 19, name: "পাড়ার মুরুব্বি", en: "The Mediator", team: "citizen", nightOrder: null, power: "পুরো খেলায় ১ বার দিনের ভোটে দুজনের সমান ভোট (Tie) হলে একক সিদ্ধান্তে ঠিক করবে কে আউট হবে।", nightPrompt: null },
+      { id: 20, name: "যমজ ভাইবোন — ১", en: "Twin Alpha", team: "citizen", nightOrder: 1, power: "যমজ-২-এর সাথে একে অপরকে চেনে। একজন আউট হলে পরদিন অন্যজন প্রতিশোধ নিতে ২টি ভোট পাবে।", nightPrompt: "যমজ ভাইবোন—১ এবং ২ শুধুমাত্র প্রথম রাতে চোখ খুলুন এবং একে অপরকে চিনে নিন।" },
+      { id: 21, name: "যমজ ভাইবোন — ২", en: "Twin Beta", team: "citizen", nightOrder: null, power: "যমজ-১-এর পার্টনার। দুজন শেষ পর্যন্ত বেঁচে থাকলে নাগরিক দল বোনাস সম্মাননা পাবে।", nightPrompt: null },
+      { id: 22, name: "সতর্ক নাগরিক — ১", en: "Vigilant Citizen", team: "citizen", nightOrder: null, power: "কোনো স্পেশাল পাওয়ার নেই। তীক্ষ্ণ যুক্তি ও অন্যদের চোখের ভাষা পড়ে মাফিয়া ধরাই আসল কাজ।", nightPrompt: null },
+      { id: 23, name: "সতর্ক নাগরিক — ২", en: "Vigilant Citizen", team: "citizen", nightOrder: null, power: "সাধারণ নাগরিক। আড্ডার তর্কযুদ্ধে মাফিয়াদের চাপে রাখাই কাজ।", nightPrompt: null },
+      { id: 24, name: "সতর্ক নাগরিক — ৩", en: "Vigilant Citizen", team: "citizen", nightOrder: null, power: "সাধারণ নাগরিক। যুক্তির লড়াইয়ে নাগরিক দলকে জয়ী করুন।", nightPrompt: null },
+
+      { id: 25, name: "পাগলা জোকার", en: "The Jester", team: "neutral", nightOrder: null, power: "তার একমাত্র লক্ষ্য—দিনের বেলা সবার ভোটে নিজেকে আউট করানো! ভোটে আউট হলেই সে একাই জয়ী!", nightPrompt: null },
+      { id: 26, name: "ভাড়াটে গুন্ডা", en: "Mercenary", team: "neutral", nightOrder: 11, power: "শুরুতে ন্যারেটর গোপনে ১ জনকে তার 'টার্গেট' দেখিয়ে দেবে। যেকোনোভাবে ওই টার্গেট আউট হলেই সে জয়ী।", nightPrompt: "ভাড়াটে গুন্ডা চোখ খুলুন। প্রথম রাতে ন্যারেটর আপনাকে আপনার গোপন টার্গেট দেখিয়ে দিচ্ছেন।" },
+      { id: 27, name: "বহুরূপী", en: "The Chameleon", team: "neutral", nightOrder: null, power: "খেলায় যে প্লেয়ারটি সবার আগে আউট হবে, বহুরূপী ঠিক তার চরিত্র ও ক্ষমতা ধারণ করে খেলায় ঢুকে পড়বে।", nightPrompt: null }
+    ];
+
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type, duration, vol = 0.25, delay = 0) {
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function playNightSound() {
+      playTone(110, 'sine', 1.6, 0.3, 0);
+      playTone(82.41, 'triangle', 2.0, 0.25, 0.2);
+    }
+
+    function playStepCue() {
+      playTone(330, 'sine', 0.35, 0.15, 0);
+      playTone(261.63, 'sine', 0.5, 0.15, 0.15);
+    }
+
+    function playMorningSound() {
+      playTone(523.25, 'triangle', 0.6, 0.22, 0);
+      playTone(659.25, 'triangle', 0.6, 0.22, 0.18);
+      playTone(783.99, 'triangle', 1.1, 0.25, 0.36);
+    }
+
+    function playTickSound(urgent = false) {
+      playTone(urgent ? 880 : 520, 'sine', 0.09, urgent ? 0.22 : 0.08, 0);
+    }
+
+    function playGavelSound() {
+      playTone(146.83, 'sawtooth', 0.7, 0.3, 0);
+      playTone(110, 'sine', 1.0, 0.35, 0.05);
+    }
+
+    let selectedVoice = null;
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceStatus').textContent = 'সাবটাইটেল + সাউন্ড মোড';
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      selectedVoice =
+        voices.find(v => v.lang === 'bn-BD') ||
+        voices.find(v => v.lang.startsWith('bn')) ||
+        voices.find(v => v.lang.startsWith('hi')) ||
+        null;
+
+      const statusEl = document.getElementById('voiceStatus');
+      if (selectedVoice && selectedVoice.lang.startsWith('bn')) {
+        statusEl.textContent = 'বাংলা ভয়েস প্রস্তুত (' + selectedVoice.lang + ')';
+      } else if (voices.length > 0) {
+        statusEl.textContent = 'সাবটাইটেল + অডিও অ্যালার্ট';
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakBangla(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (selectedVoice) utterance.voice = selectedVoice;
+      utterance.lang = 'bn-BD';
+      utterance.rate = 0.92;
+      utterance.pitch = 0.88;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    let playerCount = 8;
+    let selectedCardIds = new Set();
+    let nightRound = 1;
+    let nightQueue = [];
+    let currentStepIndex = -1;
+    let autoPlayTimer = null;
+
+    function autoBuildDeck(count) {
+      selectedCardIds.clear();
+      const priorityOrder = [
+        1, 7, 9, 25,
+        22, 23,
+        2, 8,
+        10, 11,
+        3, 12, 14,
+        15, 16, 27,
+        4, 6, 13, 17, 18, 19, 20, 21, 5, 26, 24
+      ];
+      for (let i = 0; i < Math.min(count, priorityOrder.length); i++) {
+        selectedCardIds.add(priorityOrder[i]);
+      }
+      renderSetup();
+    }
+
+    function renderSetup() {
+      document.getElementById('playerCountDisplay').textContent = playerCount;
+
+      let modeText = 'ক্লাসিক মোড (৭–১০ জন)';
+      if (playerCount <= 6) modeText = 'কফি-টেবিল মিনি মোড (৩–৬ জন)';
+      else if (playerCount <= 16) modeText = 'পার্টি মোড (১১–১৬ জন)';
+      else modeText = 'তাণ্ডব মোড (১৭–২৭ জন)';
+      document.getElementById('modeLabel').textContent = modeText;
+
+      const gridMafia = document.getElementById('gridMafia');
+      const gridCitizen = document.getElementById('gridCitizen');
+      const gridNeutral = document.getElementById('gridNeutral');
+      gridMafia.innerHTML = '';
+      gridCitizen.innerHTML = '';
+      gridNeutral.innerHTML = '';
+
+      let mCount = 0, cCount = 0, nCount = 0;
+
+      CARDS.forEach(card => {
+        const isSelected = selectedCardIds.has(card.id);
+        if (isSelected) {
+          if (card.team === 'mafia') mCount++;
+          else if (card.team === 'citizen') cCount++;
+          else nCount++;
+        }
+
+        const chip = document.createElement('button');
+        chip.className = `role-chip ${card.team} ${isSelected ? 'selected' : ''}`;
+        chip.innerHTML = `
+          <span class="r-name">${isSelected ? '✓ ' : ''}${card.name}</span>
+          <span class="r-tag">${card.nightOrder ? '🌙 রাতের পাওয়ার' : '☀️ দিনের/মৃত্যু পাওয়ার'}</span>
+        `;
+        chip.onclick = () => {
+          if (selectedCardIds.has(card.id)) selectedCardIds.delete(card.id);
+          else selectedCardIds.add(card.id);
+          renderSetup();
+        };
+
+        if (card.team === 'mafia') gridMafia.appendChild(chip);
+        else if (card.team === 'citizen') gridCitizen.appendChild(chip);
+        else gridNeutral.appendChild(chip);
+      });
+
+      document.getElementById('countMafia').textContent = mCount;
+      document.getElementById('countCitizen').textContent = cCount;
+      document.getElementById('countNeutral').textContent = nCount;
+      document.getElementById('selectedTotalText').textContent = `${selectedCardIds.size}টি কার্ড নির্বাচিত`;
+    }
+
+    function renderDictionary() {
+      const list = document.getElementById('dictionaryList');
+      list.innerHTML = CARDS.map(c => `
+        <div class="dict-item ${c.team}">
+          <div class="dict-header">
+            <strong>${c.id}. ${c.name}</strong>
+            <span>${c.en}</span>
+          </div>
+          <div class="dict-desc">${c.power}</div>
+        </div>
+      `).join('');
+    }
+
+    function buildNightQueue() {
+      const activeCards = CARDS.filter(c => selectedCardIds.has(c.id) && c.nightOrder !== null)
+        .sort((a, b) => a.nightOrder - b.nightOrder);
+
+      const seenOrders = new Set();
+      const steps = [
+        {
+          title: "গভীর রাত নামছে...",
+          script: `শহরে গভীর রাত নেমে এসেছে। রাত ${nightRound}। শহরের সবাই চোখ বন্ধ করুন এবং মাথা নিচু করুন। কেউ উঁকি দেবেন না।`,
+          sound: "night"
+        }
+      ];
+
+      activeCards.forEach(card => {
+        if (seenOrders.has(card.nightOrder)) return;
+        seenOrders.add(card.nightOrder);
+
+        if ((card.id === 20 || card.id === 26) && nightRound > 1) return;
+
+        steps.push({
+          title: card.nightOrder === 2 ? "মাফিয়া সিন্ডিকেট" : card.name,
+          script: `${card.nightPrompt} ... কাজ শেষ হলে নিঃশব্দে চোখ বন্ধ করুন।`,
+          sound: "step"
+        });
+      });
+
+      steps.push({
+        title: "ভোর হয়েছে!",
+        script: "রাত শেষ, শহরে ভোর হয়েছে! সবাই চোখ খুলুন। এখন গত রাতের ঘটনা ঘোষণা করা হবে এবং দিনের তর্কযুদ্ধ শুরু হবে।",
+        sound: "morning"
+      });
+
+      return steps;
+    }
+
+    function resetNightPhase() {
+      clearTimeout(autoPlayTimer);
+      nightQueue = buildNightQueue();
+      currentStepIndex = -1;
+      document.getElementById('nightRoundLabel').textContent = `রাত ${nightRound} — ভয়েস নির্দেশনা`;
+      document.getElementById('narratorTitle').textContent = "প্রস্তুত হোন";
+      document.getElementById('narratorScript').textContent = "নিচের 'রাত শুরু করুন' বাটনে চাপ দিলে সাসপেন্স মিউজিকসহ বাংলা ভয়েস নির্দেশনা শুরু হবে।";
+      document.getElementById('stepProgress').textContent = `ধাপ ০ / ${nightQueue.length}`;
+    }
+
+    function runNightStep(index) {
+      clearTimeout(autoPlayTimer);
+      if (index >= nightQueue.length) return;
+
+      currentStepIndex = index;
+      const step = nightQueue[index];
+
+      document.getElementById('narratorTitle').textContent = step.title;
+      document.getElementById('narratorScript').textContent = step.script;
+      document.getElementById('stepProgress').textContent = `ধাপ ${index + 1} / ${nightQueue.length}`;
+
+      if (step.sound === 'night') playNightSound();
+      else if (step.sound === 'morning') playMorningSound();
+      else playStepCue();
+
+      speakBangla(step.script);
+
+      const delay = parseInt(document.getElementById('autoDelaySelect').value, 10);
+      if (delay > 0 && index < nightQueue.length - 1) {
+        autoPlayTimer = setTimeout(() => {
+          runNightStep(index + 1);
+        }, delay);
+      }
+    }
+
+    let timerSeconds = 180;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      const display = document.getElementById('timerDisplay');
+      display.textContent = `${mins}:${secs}`;
+      if (timerSeconds <= 15 && timerSeconds > 0) display.classList.add('danger');
+      else display.classList.remove('danger');
+    }
+
+    function setTimerSeconds(sec) {
+      stopTimer();
+      timerSeconds = sec;
+      updateTimerUI();
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      document.getElementById('btnTimerToggle').textContent = '▶ টাইমার চালু';
+    }
+
+    function startTimer() {
+      initAudio();
+      if (isTimerRunning) {
+        stopTimer();
+        return;
+      }
+      isTimerRunning = true;
+      document.getElementById('btnTimerToggle').textContent = '⏸ বিরতি দিন';
+      speakBangla("দিনের তর্কযুদ্ধ শুরু হলো। আপনার হাতে সময় শুরু।");
+
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+          if (timerSeconds <= 15 && timerSeconds > 0) {
+            playTickSound(true);
+          }
+        } else {
+          stopTimer();
+          playGavelSound();
+          speakBangla("সময় শেষ! আর কোনো কথা নয়। ১, ২, ৩ বলার সাথে সাথে আঙুল তুলে ভোট দিন!");
+          document.getElementById('timerHint').textContent = "সময় শেষ! এখনই আঙুল তুলে ভোট দিন!";
+        }
+      }, 1000);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === tabId));
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btnTrial').addEventListener('click', () => {
+      initAudio();
+      playNightSound();
+      speakBangla("শহরে গভীর রাত নেমে এসেছে। সবাই চোখ বন্ধ করুন। শুধুমাত্র মাফিয়া সিন্ডিকেট নিঃশব্দে চোখ খুলুন এবং আজ রাতের শিকার বেছে নিন।");
+    });
+
+    document.getElementById('btnMinus').addEventListener('click', () => {
+      if (playerCount > 3) {
+        playerCount--;
+        autoBuildDeck(playerCount);
+      }
+    });
+
+    document.getElementById('btnPlus').addEventListener('click', () => {
+      if (playerCount < 27) {
+        playerCount++;
+        autoBuildDeck(playerCount);
+      }
+    });
+
+    document.getElementById('btnAutoSelect').addEventListener('click', () => autoBuildDeck(playerCount));
+
+    document.getElementById('btnGoNight').addEventListener('click', () => {
+      initAudio();
+      resetNightPhase();
+      switchTab('nightView');
+    });
+
+    document.getElementById('btnNextStep').addEventListener('click', () => {
+      initAudio();
+      if (currentStepIndex < nightQueue.length - 1) {
+        runNightStep(currentStepIndex + 1);
+      } else {
+        switchTab('dayView');
+      }
+    });
+
+    document.getElementById('btnRepeatStep').addEventListener('click', () => {
+      initAudio();
+      if (currentStepIndex >= 0) runNightStep(currentStepIndex);
+    });
+
+    document.getElementById('btnResetNight').addEventListener('click', resetNightPhase);
+
+    document.getElementById('btnGoDay').addEventListener('click', () => {
+      clearTimeout(autoPlayTimer);
+      setTimerSeconds(playerCount <= 6 ? 120 : 180);
+      switchTab('dayView');
+    });
+
+    document.getElementById('btnTimerToggle').addEventListener('click', startTimer);
+
+    document.getElementById('btnAdd30').addEventListener('click', () => {
+      timerSeconds += 30;
+      updateTimerUI();
+    });
+
+    document.getElementById('btnVoteNow').addEventListener('click', () => {
+      stopTimer();
+      playGavelSound();
+      speakBangla("তর্কযুদ্ধ শেষ! সবাই চুপ। ১, ২, ৩—এখনই আঙুল তুলে সন্দেহভাজনকে ভোট দিন!");
+    });
+
+    document.getElementById('btnNextNightFromDay').addEventListener('click', () => {
+      nightRound++;
+      resetNightPhase();
+      switchTab('nightView');
+    });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      const swCode = `
+        const CACHE = 'khufia-narrator-v1';
+        self.addEventListener('install', e => {
+          e.waitUntil(caches.open(CACHE).then(c => c.addAll([location.href])));
+          self.skipWaiting();
+        });
+        self.addEventListener('fetch', e => {
+          e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+        });
+      `;
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+    }
+
+    autoBuildDeck(8);
+    renderDictionary();
+    updateTimerUI();
+  </script>
+</body>
+</html>
